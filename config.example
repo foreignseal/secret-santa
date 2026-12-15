@@ -1,0 +1,14 @@
+// This file is an example, please read the README.md for instructions! (the file should be named "config.json" and this comment should be fully removed)
+{
+  "deliveryMode": "MANUAL",
+  "timezone": "Europe/Lisbon",
+  "schedule": {
+    "announcementTime": "2026-12-01 18:00",
+    "sortTime": "2026-12-10 18:00",
+    "deliveryTime": "2026-12-24 18:00"
+  },
+  "channelId": "1582512350383308891",
+  "command": "santa",
+  "reactionEmoji": "🎁",
+  "allowedRoleIds": []
+}
