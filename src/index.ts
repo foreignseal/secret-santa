@@ -17,8 +17,8 @@ async function registerCommands(token: string, clientId: string, body: unknown[]
 }
 
 async function main() {
-  const token = process.env.DISCORD_TOKEN;
-  const clientId = process.env.CLIENT_ID;
+  const token = process.env.DISCORD_BOT_TOKEN;
+  const clientId = process.env.DISCORD_CLIENT_ID;
 
   if (!token || !clientId) {
     throw new Error("Missing DISCORD_TOKEN or CLIENT_ID in .env");
