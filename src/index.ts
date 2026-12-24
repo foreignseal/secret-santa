@@ -10,6 +10,7 @@ import {
 } from "discord.js";
 import { loadConfig } from "./config";
 import { buildSantaCommand, handleSantaCommand } from "./commands/santa";
+import { handleReactionAdd, handleReactionRemove } from "./events/reactions";
 
 async function registerCommands(token: string, clientId: string, body: unknown[]) {
   const rest = new REST().setToken(token);
@@ -21,7 +22,7 @@ async function main() {
   const clientId = process.env.DISCORD_CLIENT_ID;
 
   if (!token || !clientId) {
-    throw new Error("Missing DISCORD_TOKEN or CLIENT_ID in .env");
+    throw new Error("Missing DISCORD_BOT_TOKEN or DISCORD_CLIENT_ID in .env");
   }
 
   const config = loadConfig();
@@ -43,6 +44,24 @@ async function main() {
 
   client.once(Events.ClientReady, (readyClient) => {
     console.log(`Logged in as ${readyClient.user.tag} (mode: ${config.deliveryMode})`);
+  });
+
+  // Read Reactions!!!
+  client.on(Events.MessageReactionAdd, async (reaction, user) => {
+    try {
+      await handleReactionAdd(reaction, user, config);
+    } catch (error) {
+      console.error("Reaction add error:", error);
+    }
+  });
+
+  // UnRead Reactions!!!
+  client.on(Events.MessageReactionRemove, async (reaction, user) => {
+    try {
+      await handleReactionRemove(reaction, user, config);
+    } catch (error) {
+      console.error("Reaction remove error:", error);
+    }
   });
 
   client.on(Events.InteractionCreate, async (interaction) => {
