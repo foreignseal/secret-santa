@@ -1,4 +1,3 @@
-// This file is an example, please read the README.md for instructions! (the file should be named "config.json" and this comment should be fully removed)
 {
   "deliveryMode": "MANUAL",
   "timezone": "Europe/Lisbon",
